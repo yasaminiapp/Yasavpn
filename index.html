@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasa VPN Pricing</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+}
+.container{
+    max-width:420px;
+    margin:80px auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(14px);
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+p.subtitle{
+    text-align:center;
+    opacity:.8;
+    font-size:14px;
+}
+label{
+    display:block;
+    margin-top:18px;
+    font-size:14px;
+}
+select,input{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+.price-box{
+    margin-top:25px;
+    background:rgba(0,0,0,.3);
+    padding:18px;
+    border-radius:12px;
+    text-align:center;
+}
+.price{
+    font-size:32px;
+    font-weight:700;
+}
+.btn{
+    margin-top:18px;
+    display:block;
+    text-align:center;
+    background:#00c2ff;
+    color:#000;
+    padding:14px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+}
+.btn:hover{background:#5fdcff;}
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:13px;
+}
+.lang{
+    text-align:center;
+    margin-bottom:15px;
+}
+.lang button{
+    background:none;
+    border:1px solid #fff;
+    color:#fff;
+    padding:6px 12px;
+    margin:0 4px;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="lang">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('fa')">FA</button>
+</div>
+
+<h1 id="title">VPN Price Calculator</h1>
+<p class="subtitle" id="sub">Pay only for time & traffic</p>
+
+<label id="mLabel">Duration (months)</label>
+<select id="months" onchange="calc()">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="6">6</option>
+<option value="12">12</option>
+</select>
+
+<label id="gLabel">Traffic (GB)</label>
+<select id="gb" onchange="calc()">
+<option value="50">50</option>
+<option value="100">100</option>
+<option value="150">150</option>
+<option value="200">200</option>
+</select>
+
+<div class="price-box">
+<div id="priceText">Total Price</div>
+<div class="price" id="price">$2</div>
+</div>
+
+<a class="btn" href="https://t.me/YasaVPN1_BOT" id="buy">Buy via Telegram</a>
+
+<div class="footer">
+<a href="https://t.me/yasa_vpn1" style="color:#9ee7ff">@yasa_vpn1</a>
+</div>
+
+</div>
+
+<script>
+function calc(){
+    let m = parseInt(document.getElementById("months").value);
+    let g = parseInt(document.getElementById("gb").value);
+    let total = m + (g/50);
+    document.getElementById("price").innerText = "$" + total;
+}
+calc();
+
+const txt={
+en:{
+title:"VPN Price Calculator",
+sub:"Pay only for time & traffic",
+m:"Duration (months)",
+g:"Traffic (GB)",
+p:"Total Price",
+b:"Buy via Telegram"
+},
+fa:{
+title:"محاسبه قیمت VPN",
+sub:"پرداخت فقط بر اساس زمان و حجم",
+m:"مدت زمان (ماه)",
+g:"حجم (گیگابایت)",
+p:"قیمت نهایی",
+b:"خرید از تلگرام"
+}
+};
+
+function setLang(l){
+document.getElementById("title").innerText=txt[l].title;
+document.getElementById("sub").innerText=txt[l].sub;
+document.getElementById("mLabel").innerText=txt[l].m;
+document.getElementById("gLabel").innerText=txt[l].g;
+document.getElementById("priceText").innerText=txt[l].p;
+document.getElementById("buy").innerText=txt[l].b;
+}
+</script>
+
+</body>
+</html>
